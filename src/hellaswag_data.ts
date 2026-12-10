@@ -2,7 +2,7 @@ import { readFile, stat } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const dataDirectory = fileURLToPath(new URL("./data/hellaswag/", import.meta.url));
+export const dataDirectory = fileURLToPath(new URL("../data/hellaswag/", import.meta.url));
 export const SOURCE_BYTES = 6_315_951;
 export const EXAMPLE_COUNT = 10_042;
 export const ENDING_COUNT = 4;

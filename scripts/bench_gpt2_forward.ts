@@ -2,10 +2,10 @@
 // Same shape as bench_gpt2_forward.py and gpt2_train.ts. Float32 storage.
 // cuBLAS stays on CUBLAS_DEFAULT_MATH, which runs SGEMM in TF32. Autograd stays on.
 //
-//   tsx bench_gpt2_forward.ts [warmup] [iters]
+//   tsx scripts/bench_gpt2_forward.ts [warmup] [iters]
 
 import { getBackend, getBackendKind, initBackend, Tensor, tensorScope, TensorData, writeStorage } from "tengear";
-import { GPT2 } from "./gpt2_train.js";
+import { GPT2 } from "../src/gpt2_train.js";
 
 const VOCAB = 50304;
 const N_EMBD = 768;

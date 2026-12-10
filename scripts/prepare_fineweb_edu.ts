@@ -1,6 +1,6 @@
-import { installShards, type ShardSource } from "./gpt2_token_io.js";
-import { dataDirectory } from "./fineweb_edu_data.js";
-import type { TokenSplit } from "./tinystories_data.js";
+import { installShards, type ShardSource } from "../src/gpt2_token_io.js";
+import { dataDirectory } from "../src/fineweb_edu_data.js";
+import type { TokenSplit } from "../src/tinystories_data.js";
 
 const ROOT = "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/resolve/main/sample/10BT";
 

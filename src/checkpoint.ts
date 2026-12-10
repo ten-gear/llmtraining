@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { AdamW, getBackend, Module, Parameter, readStorageAsync, Tensor, TensorData, writeStorage, type TensorBuffer } from "tengear";
 import { Random } from "./tinystories_data.js";
 
-export const checkpointDirectory = fileURLToPath(new URL("./checkpoints/", import.meta.url));
+export const checkpointDirectory = fileURLToPath(new URL("../checkpoints/", import.meta.url));
 
 const CHECKPOINT_VERSION = 1;
 const ZERO_CHUNK = new Float32Array(256 * 1024);

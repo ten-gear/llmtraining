@@ -1,5 +1,5 @@
 import { readFile, rename, rm, stat, writeFile } from "node:fs/promises";
-import { createGpt2Encoder, download, readParquetRows, SEPARATOR } from "./gpt2_token_io.js";
+import { createGpt2Encoder, download, readParquetRows, SEPARATOR } from "../src/gpt2_token_io.js";
 import {
     EXAMPLE_COUNT,
     SOURCE_BYTES,
@@ -9,7 +9,7 @@ import {
     validationParquetPath,
     type HellaSwagExample,
     type HellaSwagMeta,
-} from "./hellaswag_data.js";
+} from "../src/hellaswag_data.js";
 
 const VALIDATION_URL = "https://huggingface.co/api/datasets/Rowan/hellaswag/parquet/default/validation/0.parquet";
 

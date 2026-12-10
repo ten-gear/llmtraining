@@ -4,7 +4,7 @@ import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { getBackend, readStorageAsync, Tensor, TensorData } from "tengear";
 
-export const logDirectory = fileURLToPath(new URL("./logging/", import.meta.url));
+export const logDirectory = fileURLToPath(new URL("../logging/", import.meta.url));
 
 export const METRIC_HEADER = "step,train_loss,val_loss,learning_rate,tokens_seen,tokens_per_sec,step_time_ms,grad_norm,weight_norm,peak_memory_mb,hellaswag";
 
@@ -25,15 +25,6 @@ export type MetricRow = {
 export function shouldLogMetrics(step: number, steps: number, every: number): boolean {
     if (step === 0 || step === steps) return true;
     return step % every === 0;
-}
-
-export function metricSteps(steps: number, every: number): number[] {
-    const logged: number[] = [];
-    for (let step = 0; step <= steps; step++) {
-        if (shouldLogMetrics(step, steps, every))
-            logged.push(step);
-    }
-    return logged;
 }
 
 export function formatMetricRow(row: MetricRow): string {

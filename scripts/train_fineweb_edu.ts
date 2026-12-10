@@ -1,9 +1,9 @@
 import { join } from "node:path";
-import { checkpointDirectory } from "./checkpoint.js";
-import { logDirectory } from "./metrics.js";
-import { trainGpt2 } from "./gpt2_train.js";
+import { checkpointDirectory } from "../src/checkpoint.js";
+import { logDirectory } from "../src/metrics.js";
+import { trainGpt2 } from "../src/gpt2_train.js";
 import { prepareFinewebEdu } from "./prepare_fineweb_edu.js";
-import { tokenPath } from "./fineweb_edu_data.js";
+import { tokenPath } from "../src/fineweb_edu_data.js";
 
 function isDirectRun(script: string): boolean {
     const entry = process.argv[1]?.replaceAll("\\", "/");

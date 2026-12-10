@@ -6,15 +6,14 @@
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "prepare:tinystories": "tsx prepare_tinystories.ts",
-    "prepare:fineweb-edu": "tsx prepare_fineweb_edu.ts",
-    "prepare:smol-smoltalk": "tsx prepare_smol_smoltalk.ts",
-    "prepare:hellaswag": "tsx prepare_hellaswag.ts",
-    "train:tinystories": "tsx train_tinystories.ts",
-    "train:fineweb-edu": "tsx train_fineweb_edu.ts",
-    "train:smol-smoltalk": "tsx train_smol_smoltalk.ts",
-    "bench:forward": "tsx bench_gpt2_forward.ts",
-    "test": "vitest run"
+    "prepare:tinystories": "tsx scripts/prepare_tinystories.ts",
+    "prepare:fineweb-edu": "tsx scripts/prepare_fineweb_edu.ts",
+    "prepare:smol-smoltalk": "tsx scripts/prepare_smol_smoltalk.ts",
+    "prepare:hellaswag": "tsx scripts/prepare_hellaswag.ts",
+    "train:tinystories": "tsx scripts/train_tinystories.ts",
+    "train:fineweb-edu": "tsx scripts/train_fineweb_edu.ts",
+    "train:smol-smoltalk": "tsx scripts/train_smol_smoltalk.ts",
+    "bench:forward": "tsx scripts/bench_gpt2_forward.ts"
   },
   "dependencies": {
     "hyparquet": "^1.33.2",
@@ -25,7 +24,6 @@
   "devDependencies": {
     "@types/node": "^26.6.5",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2",
-    "vitest": "^4.1.11"
+    "typescript": "^7.0.2"
   }
 }

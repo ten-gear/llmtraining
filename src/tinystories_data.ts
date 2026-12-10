@@ -2,7 +2,7 @@ import { open } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const dataDirectory = fileURLToPath(new URL("./data/tinystories/", import.meta.url));
+export const dataDirectory = fileURLToPath(new URL("../data/tinystories/", import.meta.url));
 
 export type TokenSplit = "train" | "valid";
 

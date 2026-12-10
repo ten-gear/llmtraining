@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 import { spawn } from "node:child_process";
 import { Tiktoken } from "js-tiktoken/lite";
 import gpt2 from "js-tiktoken/ranks/gpt2";
-import { dataDirectory, tokenPath, type TokenSplit } from "./tinystories_data.js";
+import { dataDirectory, tokenPath, type TokenSplit } from "../src/tinystories_data.js";
 
 const SEPARATOR = "<|endoftext|>";
 const EOT = 50256;

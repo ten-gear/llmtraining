@@ -1,10 +1,10 @@
 """Time one GPT-2 training forward in PyTorch.
 
-Matches llmtraining/gpt2_train.ts: batch 4, block 1024, vocab 50304, 12 pre-norm
+Matches llmtraining/src/gpt2_train.ts: batch 4, block 1024, vocab 50304, 12 pre-norm
 blocks, RoPE on Q and K, causal attention, erf GELU. Autograd stays on.
 Float32 storage, TF32 matmul, autocast disabled.
 
-    python bench_gpt2_forward.py [warmup] [iters]
+    python scripts/bench_gpt2_forward.py [warmup] [iters]
 """
 
 import sys

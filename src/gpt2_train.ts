@@ -7,7 +7,7 @@ import { loadLatestCheckpoint, loadModelWeights, saveCheckpoint, type Checkpoint
 import { hellaswagAccuracy } from "./hellaswag_eval.js";
 import { hellaswagIsEncoded, loadHellaSwagExamples } from "./hellaswag_data.js";
 import { MetricsLog, peakMemoryMb, shouldLogMetrics, tensorL2, type MetricRow } from "./metrics.js";
-import { prepareHellaSwag } from "./prepare_hellaswag.js";
+import { prepareHellaSwag } from "../scripts/prepare_hellaswag.js";
 import { fixedBatch, hasSupervisedTarget, loadSupervision, loadTokenFile, Random, sampleBatch, supervisionPath, type TokenSplit, copyTokenWindow } from "./tinystories_data.js";
 
 const WEIGHT_STD = 0.02;

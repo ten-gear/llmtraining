@@ -1,6 +1,6 @@
-import { installShards, type ShardSource } from "./gpt2_token_io.js";
-import { dataDirectory } from "./smol_smoltalk_data.js";
-import type { TokenSplit } from "./tinystories_data.js";
+import { installShards, type ShardSource } from "../src/gpt2_token_io.js";
+import { dataDirectory } from "../src/smol_smoltalk_data.js";
+import type { TokenSplit } from "../src/tinystories_data.js";
 
 const ROOT = "https://huggingface.co/datasets/HuggingFaceTB/smol-smoltalk/resolve/main/data";
 
