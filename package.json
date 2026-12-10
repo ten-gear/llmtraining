@@ -1,0 +1,31 @@
+{
+  "name": "tengear-llm",
+  "version": "0.0.0",
+  "private": true,
+  "description": "GPT-2 training scripts for tengear.",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "prepare:tinystories": "tsx prepare_tinystories.ts",
+    "prepare:fineweb-edu": "tsx prepare_fineweb_edu.ts",
+    "prepare:smol-smoltalk": "tsx prepare_smol_smoltalk.ts",
+    "prepare:hellaswag": "tsx prepare_hellaswag.ts",
+    "train:tinystories": "tsx train_tinystories.ts",
+    "train:fineweb-edu": "tsx train_fineweb_edu.ts",
+    "train:smol-smoltalk": "tsx train_smol_smoltalk.ts",
+    "bench:forward": "tsx bench_gpt2_forward.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "hyparquet": "^1.33.2",
+    "hyparquet-compressors": "^1.1.3",
+    "js-tiktoken": "^1.0.21",
+    "tengear": "^0.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.11"
+  }
+}
