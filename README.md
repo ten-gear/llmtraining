@@ -1,3 +1,5 @@
+## TenGear GPT-2
+
 A 162M parameter GPT-2 trained with the published [`tengear`](https://www.npmjs.com/package/tengear) package. Pretraining ran for 2,000,000 steps on [FineWeb-Edu](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu) sample-10BT, about 8 billion tokens. Supervised tuning then ran for 200,000 steps on [Smol-SmolTalk](https://huggingface.co/datasets/HuggingFaceTB/smol-smoltalk), 819.2 million tokens, starting from the FineWeb-Edu weights.
 
 Weights: https://huggingface.co/alexwmson/TenGear-llm.
