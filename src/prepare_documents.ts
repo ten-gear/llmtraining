@@ -69,6 +69,10 @@ function encodeKept(encoder: Tiktoken, kept: ChatMessage[]): { ids: number[]; fl
         const message = kept[i]!;
         appendSegment(encoder, `${message.role}\n`, false, ids, flags);
         appendSegment(encoder, message.content, message.role === "assistant", ids, flags);
+        if (message.role === "assistant") {
+            ids.push(EOT);
+            flags.push(1);
+        }
     }
     return { ids, flags };
 }
@@ -86,21 +90,24 @@ export function encodeNextTurn(encoder: Tiktoken, content: string): number[] {
     return ids;
 }
 
-// Turn ids in training order, without the trailing <|endoftext|>.
+// Turn ids in training order. Each assistant turn includes its <|endoftext|>.
 export function encodeTurns(encoder: Tiktoken, messages: unknown, path = "conversation"): number[] | undefined {
     const kept = chatMessages(messages, path);
     if (kept.length === 0) return undefined;
     return encodeKept(encoder, kept).ids;
 }
 
-// Each role header, the newline between turns, and non-assistant content are unsupervised.
-// Assistant content is supervised. The final <|endoftext|> is supervised only after an assistant turn.
+// Role headers, the newline between turns, and non-assistant content are unsupervised.
+// Assistant content is supervised, and each assistant turn ends on a supervised <|endoftext|>.
+// A dialogue that does not end on assistant still ends on an unsupervised <|endoftext|> so packed documents stay split.
 export function encodeConversation(encoder: Tiktoken, messages: unknown, path = "conversation"): SupervisedDocument | undefined {
     const kept = chatMessages(messages, path);
     if (kept.length === 0) return undefined;
     const { ids, flags } = encodeKept(encoder, kept);
-    ids.push(EOT);
-    flags.push(kept[kept.length - 1]!.role === "assistant" ? 1 : 0);
+    if (kept[kept.length - 1]!.role !== "assistant") {
+        ids.push(EOT);
+        flags.push(0);
+    }
     return { ids, supervision: Uint8Array.from(flags) };
 }
 

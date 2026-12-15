@@ -36,12 +36,15 @@ export type ShardRecord = {
     tokens: number;
 };
 
+export const ASSISTANT_EOT_LAYOUT = "assistant-eot";
+
 export type TokenMeta = {
     sourceBytes: number;
     tokens: number;
     encoding: "gpt2";
     eot: number;
     shards: ShardRecord[];
+    layout?: string;
 };
 
 export type DocumentFormat = "fineweb-text" | "chat-messages";
@@ -238,11 +241,13 @@ function isShardRecord(value: unknown): value is ShardRecord {
 function isTokenMeta(value: unknown): value is TokenMeta {
     if (typeof value !== "object" || value === null) return false;
     const meta = value as TokenMeta;
+    const layout = "layout" in meta ? meta.layout : undefined;
     return meta.encoding === "gpt2"
         && meta.eot === EOT
         && Number.isInteger(meta.sourceBytes) && meta.sourceBytes >= 0
         && Number.isInteger(meta.tokens) && meta.tokens >= 0
-        && Array.isArray(meta.shards) && meta.shards.every(isShardRecord);
+        && Array.isArray(meta.shards) && meta.shards.every(isShardRecord)
+        && (layout === undefined || typeof layout === "string");
 }
 
 async function readTokenMeta(path: string): Promise<TokenMeta | undefined> {
@@ -294,6 +299,7 @@ export async function completedShard(binPath: string, metaPath: string, name: st
     if (requireMask) {
         const maskStat = await stat(maskPathFor(binPath)).catch(() => undefined);
         if (maskStat?.size !== existing.tokens) return undefined;
+        if (existing.layout !== ASSISTANT_EOT_LAYOUT) return undefined;
     }
     return shard;
 }
@@ -400,6 +406,7 @@ export async function encodeShard(options: {
         encoding: "gpt2",
         eot: EOT,
         shards: [record],
+        ...(masked ? { layout: ASSISTANT_EOT_LAYOUT } : {}),
     };
     await writeTokenMeta(options.metaPath, meta);
     const written = masked ? `${options.binPath} and ${maskPath}` : options.binPath;

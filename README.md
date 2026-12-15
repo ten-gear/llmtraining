@@ -38,7 +38,7 @@ Each point is the accuracy on a 512 sample of HellaSwag validation examples for 
 | Schedule | For FineWeb-Edu: peak learning rate 6e-4, 10,000-step warmup, cosine down to 6e-5. For Smol-SmolTalk: peak learning rate 6e-5, 4,000-step warmup, cosine down to 6e-6 |
 | Batch | 4 sequences of 1,024 tokens. Gradients accumulate for x micro-batches, before a step. For FineWeb-Edu this was [8, 16, 32, 64], one index for each quarter. For Smol-SmolTalk it used a flat [8]. |
 | Pretrain data | FineWeb-Edu sample-10BT. Shards 000–012 are train. Shard 013 is validation |
-| Supervised data | Smol-SmolTalk train split. The official test split is validation. Loss is on assistant tokens; role headers, user text, and the newlines between turns are left out |
+| Supervised data | Smol-SmolTalk train split. The official test split is validation. Loss is on assistant tokens and the `<\|endoftext\|>` after each assistant turn. Role headers, user text, and the newlines between turns are left out |
 | Supervised start | weights loaded from `checkpoints/fineweb-edu`. AdamW state and the learning-rate schedule start over |
 | Checkpoints | every 10,000 steps, in `checkpoints/fineweb-edu` and `checkpoints/smol-smoltalk` |
 | Metrics | `logging/<run>/metrics.csv` -> step, train loss, validation loss, learning rate, tokens seen, tokens/sec, step time, gradient norm, weight norm, peak memory, HellaSwag |
